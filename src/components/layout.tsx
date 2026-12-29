@@ -160,7 +160,7 @@ export default function Layout({
       </StyledLink> */}
 
       {showLoader && (
-        <StyledLoaderOverlay>
+        <StyledLoaderOverlay data-loader>
           <Loader finishLoading={() => setIsLoading(false)} />
         </StyledLoaderOverlay>
       )}
