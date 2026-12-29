@@ -3,7 +3,14 @@ import Layout from "../components/layout";
 import Navbar from "../components/navbar";
 import { PageBySlug } from "../interfaces/page";
 import { ISiteData } from "../interfaces/site";
-import { getAllPagesWithSlug, getPageData, getSiteData } from "../lib/api";
+import { SkillCategoriesNode } from "../interfaces/home";
+import {
+  getAllPagesWithSlug,
+  getPageData,
+  getSiteData,
+  getTeamData,
+} from "../lib/api";
+import Team from "../components/home/team";
 import { GridContainer } from "../components/global/grid/gridContainer";
 import { Row } from "../components/global/grid/Row";
 import { Col } from "../components/global/grid/Col";
@@ -16,6 +23,7 @@ import { breakpoints, dimensions } from "../styles/variables";
 interface IProject {
   siteData: ISiteData;
   page: PageBySlug;
+  team: SkillCategoriesNode | null;
 }
 const StyledTitle = styled.h1`
   font-size: ${getRemSize(dimensions.textSizes.xLarge.desktop)};
@@ -25,7 +33,7 @@ const StyledTitle = styled.h1`
     margin: 120px 0;
   }
 `;
-export default function Project({ siteData, page }: IProject) {
+export default function Project({ siteData, page, team }: IProject) {
   const intro = page.pageFields.content?.find((item) => item.subHeroLargeText);
 
   return (
@@ -42,6 +50,7 @@ export default function Project({ siteData, page }: IProject) {
           </Col>
         </Row>
       </GridContainer>
+      {team && <Team skillCategory={team} />}
     </Layout>
   );
 }
@@ -55,11 +64,13 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
   }
 
   const siteData = await getSiteData();
+  const team = slug === "about" ? await getTeamData() : null;
 
   return {
     props: {
       siteData,
       page: pageData.pageBySlug,
+      team,
     },
     revalidate: 10,
   };

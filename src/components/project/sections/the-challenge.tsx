@@ -3,6 +3,7 @@ import { DynamicTextAndImage } from "../../../interfaces/project";
 import { Row } from "../../global/grid/Row";
 import { Col } from "../../global/grid/Col";
 import Pill from "../../global/pill";
+import { SectionTitle } from "../../page/pageSection";
 import styled from "@emotion/styled";
 import { Fragment, useState } from "react";
 import { dimensions, breakpoints, colors } from "../../../styles/variables";
@@ -16,6 +17,8 @@ interface IProps {
   title: string;
   fontSize: string[];
   content: DynamicTextAndImage[] | undefined;
+  // Case studies use pill headings, pages and services use the section heading
+  pillHeading?: boolean;
 }
 
 const StyledBigWrapper = styled.div`
@@ -131,6 +134,7 @@ export default function DynamicTextAndImages({
   title,
   content,
   fontSize = ["Large"],
+  pillHeading = true,
 }: IProps) {
   const isDesktop = useIsDesktop();
   const isTablet = useIsTablet();
@@ -153,7 +157,11 @@ export default function DynamicTextAndImages({
             <Col start={1} span={4}>
               {title && title !== "" && (
                 <AnimateInView>
-                  <Pill pillText={title} />
+                  {pillHeading ? (
+                    <Pill pillText={title} />
+                  ) : (
+                    <SectionTitle>{title}</SectionTitle>
+                  )}
                 </AnimateInView>
               )}
             </Col>
@@ -183,7 +191,7 @@ export default function DynamicTextAndImages({
                   onMouseLeave={(e) => onHoverOver()}
                   variants={variants}
                   initial="closed"
-                  animate={hoverIndex ? "open" : "closed"}
+                  animate="open"
                   width={375}
                   height={774}
                   alt={`Gallery Image ${hoverIndex}`}
@@ -202,7 +210,11 @@ export default function DynamicTextAndImages({
             <Col start={1} span={12}>
               {title && title !== "" && (
                 <AnimateInView>
-                  <Pill pillText={title} />
+                  {pillHeading ? (
+                    <Pill pillText={title} />
+                  ) : (
+                    <SectionTitle>{title}</SectionTitle>
+                  )}
                 </AnimateInView>
               )}
             </Col>

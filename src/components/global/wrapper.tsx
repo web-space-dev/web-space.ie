@@ -38,6 +38,12 @@ export default function Wrapper({
     name: "Web Space",
     url: "https://web-space.ie",
     description: DEFAULT_DESCRIPTION,
+    foundingDate: "2016-04",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Dublin",
+      addressCountry: "IE",
+    },
     areaServed: { "@type": "Country", name: "Ireland" },
     founder: {
       "@type": "Person",

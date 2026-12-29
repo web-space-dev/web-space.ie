@@ -1,5 +1,5 @@
 import { IServiceData, IServicesData } from "@/interfaces/service";
-import { IHomePage } from "../interfaces/home";
+import { IHomePage, SkillCategoriesNode } from "../interfaces/home";
 import { IPageData } from "../interfaces/page";
 import { IProjectData, IProjectsData } from "../interfaces/project";
 import { ISiteData } from "../interfaces/site";
@@ -9,6 +9,7 @@ import { GET_PROJECT_DATA_QUERY } from "./queries/project";
 import { GET_PROJECTS_DATA_QUERY } from "./queries/projects";
 import { GET_SERVICES_DATA_QUERY } from "./queries/services";
 import { GET_SITE_DATA_QUERY } from "./queries/site";
+import { GET_TEAM_QUERY } from "./queries/team";
 import { GET_SERVICE_DATA_QUERY } from "./queries/service";
 import { IServiceCategoryData } from "@/interfaces/serviceCategory";
 import { GET_SERVICE_CATEGORIES_DATA_QUERY } from "./queries/serviceCategories";
@@ -129,6 +130,15 @@ export async function getHomeData(): Promise<IHomePage> {
   const data = await fetchAPI(GET_HOME_DATA_QUERY);
 
   return data;
+}
+
+// The same "people" list the homepage team section uses
+export async function getTeamData(): Promise<SkillCategoriesNode | null> {
+  const data = await fetchAPI(GET_TEAM_QUERY);
+
+  return (
+    data.skillCategories.nodes.find(({ slug }) => slug === "people") ?? null
+  );
 }
 
 export async function getProjectsData(): Promise<IProjectsData> {

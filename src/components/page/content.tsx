@@ -42,6 +42,7 @@ export default function PageBody({ content }: IProps) {
             title={item.title || ""}
             content={item.dynamicTextAndImage}
             fontSize={item.fontSize}
+            pillHeading={false}
           />
         );
 

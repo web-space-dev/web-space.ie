@@ -42,6 +42,7 @@ export default function ServicesBody({ content }: IProps) {
             title={item.title || ""}
             content={item.dynamicTextAndImage}
             fontSize={["Large"]}
+            pillHeading={false}
           />
         );
 

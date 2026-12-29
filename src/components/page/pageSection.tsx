@@ -11,7 +11,7 @@ interface IProps {
   content?: string;
 }
 
-const StyledTitle = styled.h2`
+export const SectionTitle = styled.h2`
   font-size: ${getRemSize(dimensions.textSizes.large.desktop)};
   @media all and (max-width: ${breakpoints.md}px) {
     font-size: ${getRemSize(dimensions.headingSizes.cta.desktop)};
@@ -29,7 +29,7 @@ export function PageSection({ title, pillText, content }: IProps) {
   return (
     <Row>
       <Col span={4}>
-        <StyledTitle>{title}</StyledTitle>
+        <SectionTitle>{title}</SectionTitle>
       </Col>
       <Col span={8}>
         {pillText && <Pill pillText={pillText} />}

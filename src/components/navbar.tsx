@@ -197,7 +197,7 @@ export default function Navbar({ dark, sticky = true }: IProps) {
   };
 
   const links = [
-    { name: "About", path: "" },
+    { name: "About", path: "about" },
     { name: "Services", path: "services" },
     { name: "Projects", path: "projects" },
     {
