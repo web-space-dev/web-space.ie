@@ -161,6 +161,7 @@ const StyledLinkWrapper = styled.div`
     justify-content: center;
     font-size: ${getRemSize(dimensions.textSizes.small.mobile)};
     flex-direction: column;
+    height: auto;
     margin-left: 16px;
   }
 `;
@@ -384,6 +385,7 @@ export default function Footer({ setFooterInView }: IProps) {
         </Row>
       </StyledWrapper>
       <StyledLinkWrapper>
+        <Link href="/hosting">Hosting</Link>
         <Link href="/hosting-maintenance-sla">Terms of Service</Link>
         <Link href="/privacy-policy">Privacy & Legal Information</Link>
 
