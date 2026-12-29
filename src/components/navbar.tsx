@@ -271,7 +271,7 @@ export default function Navbar({ dark, sticky = true }: IProps) {
               </StyledDiv>
             ))}
           </StyledNav>
-          {pathname.startsWith("/projects/") && projectsPageElements}
+          {pathname?.startsWith("/projects/") && projectsPageElements}
         </>
       ) : (
         <NavbarMobile dark={dark} links={links} />

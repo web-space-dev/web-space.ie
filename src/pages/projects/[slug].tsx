@@ -1,5 +1,3 @@
-import { useRouter } from "next/router";
-import ErrorPage from "next/error";
 import { GetStaticPaths, GetStaticProps } from "next";
 import Layout from "../../components/layout";
 import {
@@ -7,6 +5,7 @@ import {
   getProjectAndMoreProjects,
   getSiteData,
 } from "../../lib/api";
+import { toMetaDescription } from "../../lib/seo";
 import { ISiteData } from "../../interfaces/site";
 import { IProjectData } from "../../interfaces/project";
 import { Hero } from "../../components/project/hero";
@@ -19,27 +18,23 @@ interface IProject extends IProjectData {
 }
 
 export default function Project({ siteData, project, projects }: IProject) {
-  const router = useRouter();
-
-  if (!project || (!router.isFallback && !project?.slug)) {
-    return <ErrorPage statusCode={404} />;
-  }
+  const intro = project.projectFields.content?.find(
+    (item) => item.largeTextArea,
+  );
 
   return (
-    <Layout pageTitle={project?.title} siteData={siteData}>
-      {router.isFallback ? (
-        <h2>Loading</h2>
-      ) : (
-        <>
-          <GridContainer>
-            <Hero project={project} />
-            {/* <Content */}
-            <ProjectBody content={project.projectFields.content} />
-            {/* Other Projects */}
-            <MoreProjects projects={projects} />
-          </GridContainer>
-        </>
-      )}
+    <Layout
+      pageTitle={project.title}
+      pageDescription={toMetaDescription(intro?.largeTextArea)}
+      siteData={siteData}
+    >
+      <GridContainer>
+        <Hero project={project} />
+        {/* <Content */}
+        <ProjectBody content={project.projectFields.content} />
+        {/* Other Projects */}
+        <MoreProjects projects={projects} />
+      </GridContainer>
     </Layout>
   );
 }
@@ -47,6 +42,11 @@ export default function Project({ siteData, project, projects }: IProject) {
 export const getStaticProps: GetStaticProps = async ({ params }) => {
   const slug = typeof params.slug === "string" ? params.slug : params.slug[0];
   const { project, projects } = await getProjectAndMoreProjects(slug);
+
+  if (!project) {
+    return { notFound: true, revalidate: 10 };
+  }
+
   const siteData = await getSiteData();
 
   return {
@@ -64,6 +64,6 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
   return {
     paths: allProjects.edges.map(({ node }) => `/projects/${node.slug}`) || [],
-    fallback: true,
+    fallback: "blocking",
   };
 };

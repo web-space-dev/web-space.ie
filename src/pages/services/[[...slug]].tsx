@@ -11,9 +11,6 @@ import {
 import { ISiteData } from "../../interfaces/site";
 import { IServiceCategoryData } from "../../interfaces/serviceCategory";
 import { IServiceData } from "../../interfaces/service";
-import { GridContainer } from "../../components/global/grid/gridContainer";
-import { Col } from "../../components/global/grid/Col";
-import { Row } from "../../components/global/grid/Row";
 import { useRouter } from "next/router";
 import { ServiceCategoryList } from "../../components/service/serviceCategoryList";
 import { ServiceCategoryDetail } from "../../components/service/serviceCategoryDetail";
@@ -31,29 +28,11 @@ export default function Services({ siteData, pageData }: ICategoryProps) {
   const isServiceDetail = slug && slug.length === 2;
   const isCategoryDetail = slug && slug.length === 1;
   const servicesPageDescription =
-    "Explore our service categories and discover how we help brands create impactful digital experiences.";
+    "WordPress engineering, custom booking systems, product and MVP development, and technical training from WEB Space, an Irish technical team.";
 
   // Service detail view - /services/[category]/[service]
   if (isServiceDetail) {
     const serviceData = pageData as IServiceData;
-
-    if (!serviceData.service) {
-      return (
-        <Layout
-          pageTitle="Service"
-          pageDescription={servicesPageDescription}
-          siteData={siteData}
-        >
-          <GridContainer>
-            <Row>
-              <Col span={12}>
-                <h1>Service not found</h1>
-              </Col>
-            </Row>
-          </GridContainer>
-        </Layout>
-      );
-    }
 
     return (
       <Layout
@@ -70,24 +49,6 @@ export default function Services({ siteData, pageData }: ICategoryProps) {
   if (isCategoryDetail) {
     const categoryData = (pageData as IServiceCategoryData)
       .serviceCategoryBySlug;
-
-    if (!categoryData) {
-      return (
-        <Layout
-          pageTitle="Service"
-          pageDescription={servicesPageDescription}
-          siteData={siteData}
-        >
-          <GridContainer>
-            <Row>
-              <Col span={12}>
-                <h1>Service category not found</h1>
-              </Col>
-            </Row>
-          </GridContainer>
-        </Layout>
-      );
-    }
 
     return (
       <Layout
@@ -150,43 +111,36 @@ export const getStaticPaths: GetStaticPaths = async () => {
 };
 
 export const getStaticProps: GetStaticProps = async ({ params }) => {
-  const slug = params?.slug as string[] | undefined;
+  const slug = (params?.slug as string[] | undefined) ?? [];
+  const [categorySlug, serviceSlug] = slug;
+  const notFound = { notFound: true as const, revalidate: 10 };
 
-  try {
-    const siteData = await getSiteData();
+  if (slug.length > 2) return notFound;
 
-    // List view - fetch all categories
-    if (!slug || slug.length === 0) {
-      const pageData = await getServiceCategoriesData();
-      return {
-        props: { siteData, pageData },
-        revalidate: 10,
-      };
-    }
+  let pageData: IServiceCategoryData | IServiceData;
 
-    // Service detail view - fetch single service
-    if (slug.length === 2) {
-      const serviceSlug = slug[1];
-      const pageData = await getServiceData(serviceSlug);
-
-      return {
-        props: { siteData, pageData },
-        revalidate: 10,
-      };
-    }
-
-    // Category detail view - fetch single category
-    const categorySlug = slug[0];
-    const pageData = await getServiceCategoryData(categorySlug);
-
-    return {
-      props: { siteData, pageData },
-      revalidate: 10,
-    };
-  } catch (error) {
-    return {
-      notFound: true,
-      revalidate: 10,
-    };
+  if (serviceSlug) {
+    // Service detail view - only valid under a category the service belongs to
+    const serviceData = await getServiceData(serviceSlug);
+    const inCategory = serviceData.service?.serviceCategories?.edges.some(
+      ({ node }) => node.slug === categorySlug,
+    );
+    if (!inCategory) return notFound;
+    pageData = serviceData;
+  } else if (categorySlug) {
+    // Category detail view
+    const categoryData = await getServiceCategoryData(categorySlug);
+    if (!categoryData?.serviceCategoryBySlug) return notFound;
+    pageData = categoryData;
+  } else {
+    // List view - all categories
+    pageData = await getServiceCategoriesData();
   }
+
+  const siteData = await getSiteData();
+
+  return {
+    props: { siteData, pageData },
+    revalidate: 10,
+  };
 };

@@ -26,6 +26,7 @@ query PostBySlug($slug: String!) {
       }
     }
     servicesFields {
+      description
       content {
         fieldGroupName
         ... on ServicesFieldsContentSubHeroLargeTextLayout {

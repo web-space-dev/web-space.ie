@@ -33,9 +33,23 @@ async function fetchAPI(query = "", { variables }: Record<string, any> = {}) {
 
   if (json.errors) {
     console.error(json.errors);
-    throw new Error("Failed to fetch API");
+    throw new Error(
+      `Failed to fetch API: ${json.errors.map(({ message }) => message).join("; ")}`,
+    );
   }
   return json.data;
+}
+
+// WordPress returns an error, not null, when a page or category doesn't exist.
+// Only that error becomes null: anything else still throws, so an outage
+// keeps the last good page instead of turning it into a 404.
+async function fetchBySlug(query: string, slug: string) {
+  try {
+    return await fetchAPI(query, { variables: { slug } });
+  } catch (error) {
+    if (/No .+ found for this slug/.test(error.message)) return null;
+    throw error;
+  }
 }
 
 export async function getAllProjectsWithSlug() {
@@ -132,13 +146,7 @@ export async function getServiceCategoriesData(): Promise<IServiceCategoryData> 
 export async function getServiceCategoryData(
   slug: string,
 ): Promise<IServiceCategoryData> {
-  const data = await fetchAPI(GET_SERVICE_CATEGORY_DATA_QUERY, {
-    variables: {
-      slug,
-    },
-  });
-
-  return data;
+  return fetchBySlug(GET_SERVICE_CATEGORY_DATA_QUERY, slug);
 }
 
 export async function getServicesData(): Promise<IServicesData> {
@@ -177,11 +185,5 @@ export async function getProjectAndMoreProjects(
 }
 
 export async function getPageData(slug: string): Promise<IPageData> {
-  const data = await fetchAPI(GET_PAGE_DATA_QUERY, {
-    variables: {
-      slug,
-    },
-  });
-
-  return data;
+  return fetchBySlug(GET_PAGE_DATA_QUERY, slug);
 }

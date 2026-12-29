@@ -228,7 +228,11 @@ const childVariants = {
 
 export default function Index({ siteData, pageData }: IIndex) {
   return (
-    <Layout pageTitle={"Projects"} siteData={siteData}>
+    <Layout
+      pageTitle={"Projects"}
+      pageDescription="Case studies from WEB Space: WordPress platforms, hosting and custom web builds for Irish businesses and organisations."
+      siteData={siteData}
+    >
       <GridContainer>
         <Row>
           <Col span={12}>

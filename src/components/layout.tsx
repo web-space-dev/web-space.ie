@@ -28,6 +28,14 @@ const StyledLink = styled.a<{ loading: string }>`
   }
 `;
 
+// Sits on top of the page so the content is always in the server-rendered HTML
+const StyledLoaderOverlay = styled.div`
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: #000;
+`;
+
 interface ILayout {
   children: React.ReactNode;
   pageTitle?: string;
@@ -52,6 +60,7 @@ export default function Layout({
   const [currentPath, setCurrentPath] = useState("");
 
   const isProduction = process.env.NODE_ENV === "production";
+  const showLoader = isProduction && isLoading && isHome;
 
   // Pages to exclude from coming soon
   // const excludedPages = ["hosting-maintenance-sla", "privacy-policy"];
@@ -102,6 +111,18 @@ export default function Layout({
     }
   }, []);
 
+  // Stop the page scrolling behind the loader
+  useEffect(() => {
+    if (!showLoader) return;
+
+    const previousOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+
+    return () => {
+      document.documentElement.style.overflow = previousOverflow;
+    };
+  }, [showLoader]);
+
   // if (isComingSoon) {
   //   return (
   //     <StyledWrapper>
@@ -138,20 +159,22 @@ export default function Layout({
         Skip to Content
       </StyledLink> */}
 
-      {isProduction && isLoading && isHome ? (
-        <Loader finishLoading={() => setIsLoading(false)} />
-      ) : (
-        <>
-          <Navbar dark={dark} sticky={true} />
-
-          <main id="content">{children}</main>
-
-          {!disableFooter && <Footer setFooterInView={setFooterInView} />}
-          {process.env.NODE_ENV === "production" && gaId && (
-            <GoogleAnalytics gaId={gaId} />
-          )}
-        </>
+      {showLoader && (
+        <StyledLoaderOverlay>
+          <Loader finishLoading={() => setIsLoading(false)} />
+        </StyledLoaderOverlay>
       )}
+
+      {/* Changing the key replays the entrance animations once the loader ends */}
+      <div key={showLoader ? "loading" : "ready"} inert={showLoader}>
+        <Navbar dark={dark} sticky={true} />
+
+        <main id="content">{children}</main>
+
+        {!disableFooter && <Footer setFooterInView={setFooterInView} />}
+      </div>
+
+      {isProduction && gaId && <GoogleAnalytics gaId={gaId} />}
     </StyledWrapper>
   );
 }

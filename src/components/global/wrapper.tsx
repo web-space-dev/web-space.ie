@@ -4,6 +4,7 @@ import { ISiteData } from "../../interfaces/site";
 import { getSiteData } from "../../lib/api";
 import Head from "next/head";
 import { useRouter } from "next/router";
+import { DEFAULT_DESCRIPTION } from "../../lib/seo";
 
 interface IWrapper {
   pageTitle?: string;
@@ -29,17 +30,21 @@ export default function Wrapper({
       : siteData.generalSettings.title
     : "Web Space";
 
-  const renderDescription = pageDescription
-    ? pageDescription
-    : siteData
-      ? siteData.generalSettings.description
-      : "Creative development studio with a goal to conceptualise & execute creative solutions that meet unique needs and objectives, helping to effectively achieve creative goals.";
+  const renderDescription = pageDescription || DEFAULT_DESCRIPTION;
 
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     name: "Web Space",
     url: "https://web-space.ie",
+    description: DEFAULT_DESCRIPTION,
+    areaServed: { "@type": "Country", name: "Ireland" },
+    founder: {
+      "@type": "Person",
+      name: "Eoan O'Dea",
+      sameAs: ["https://www.linkedin.com/in/eoanodea/"],
+    },
+    sameAs: ["https://www.trustpilot.com/review/web-space.ie"],
     serviceType: [
       "WordPress Engineering",
       "Custom Booking Systems",

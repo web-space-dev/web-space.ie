@@ -30,7 +30,6 @@ export default function Index({ siteData, pageData }: IIndex) {
   return (
     <Layout
       pageTitle={page.title}
-      pageDescription="Creative development studio helping brands design and build high-performing digital experiences."
       siteData={siteData}
       isHomePage={true}
     >
