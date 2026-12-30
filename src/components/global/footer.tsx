@@ -385,7 +385,9 @@ export default function Footer({ setFooterInView }: IProps) {
         </Row>
       </StyledWrapper>
       <StyledLinkWrapper>
-        <Link href="/hosting">Hosting</Link>
+        <Link href="/services/wordpress-engineering/hosting-maintenance">
+          Hosting
+        </Link>
         <Link href="/hosting-maintenance-sla">Terms of Service</Link>
         <Link href="/privacy-policy">Privacy & Legal Information</Link>
 

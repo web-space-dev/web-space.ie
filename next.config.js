@@ -14,6 +14,15 @@ module.exports = {
   compiler: {
     emotion: true,
   },
+  async redirects() {
+    return [
+      {
+        source: "/hosting",
+        destination: "/services/wordpress-engineering/hosting-maintenance",
+        permanent: true,
+      },
+    ];
+  },
   images: {
     unoptimized: process.env.NODE_ENV === "development",
     remotePatterns: [
