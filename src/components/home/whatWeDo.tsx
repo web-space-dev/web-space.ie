@@ -404,7 +404,7 @@ const ProcessItem = ({
         <StyledProcessListTitle>
           {serviceCategorySlug && !isMobile ? (
             <StyledProcessTitleLink
-              href={`/services?type=${serviceCategorySlug}`}
+              href={`/services/${serviceCategorySlug}`}
               disabled={isMobile && !expandedItems[index]}
               onClick={(e) => {
                 if (isMobile && !expandedItems[index]) {
@@ -441,8 +441,11 @@ const ProcessItem = ({
       </StyledProcessTitleWrap>
       <StyledPillList isExpanded={expandedItems[index]} isMobile={isMobile}>
         {pills.map((pill, pillIndex) => {
-          const serviceSlug = serviceCategorySlug;
-          //pill.service?.nodes?.[0]?.slug;
+          // The service's own page if one is set in the CMS, otherwise its category
+          const serviceSlug = pill.service?.nodes?.[0]?.slug;
+          const pillPath = [serviceCategorySlug, serviceSlug]
+            .filter(Boolean)
+            .join("/");
 
           return (
             <StyledPillItemWrapper
@@ -452,8 +455,8 @@ const ProcessItem = ({
               animate={isInView ? "visible" : "hidden"}
               variants={pillVariants}
             >
-              {serviceSlug ? (
-                <StyledPillLink href={`/services/${serviceSlug}`}>
+              {serviceCategorySlug ? (
+                <StyledPillLink href={`/services/${pillPath}`}>
                   {pill.pillText}
                   <StyledPillArrow aria-hidden="true">
                     <ArrowRight dark />
@@ -471,7 +474,7 @@ const ProcessItem = ({
           isExpanded={expandedItems[index]}
           isMobile={isMobile}
         >
-          <StyledSeeMoreLink href={`/services?type=${serviceCategorySlug}`}>
+          <StyledSeeMoreLink href={`/services/${serviceCategorySlug}`}>
             See more
             <StyledPillArrow aria-hidden="true">
               <ArrowRight dark />
