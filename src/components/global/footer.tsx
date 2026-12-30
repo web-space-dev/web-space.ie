@@ -407,7 +407,10 @@ export default function Footer({ setFooterInView }: IProps) {
         >
           Trustpilot
         </Link>
-        <Link href="https://www.linkedin.com/in/eoanodea/" target="_blank">
+        <Link
+          href="https://www.linkedin.com/company/web-space-1/"
+          target="_blank"
+        >
           LinkedIn
         </Link>
 

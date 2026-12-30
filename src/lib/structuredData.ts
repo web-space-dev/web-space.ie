@@ -75,7 +75,10 @@ export const structuredData = {
     url: "https://eoan.ie/",
     sameAs: ["https://www.linkedin.com/in/eoanodea/"],
   },
-  sameAs: ["https://www.trustpilot.com/review/web-space.ie"],
+  sameAs: [
+    "https://www.linkedin.com/company/web-space-1/",
+    "https://www.trustpilot.com/review/web-space.ie",
+  ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Services",
