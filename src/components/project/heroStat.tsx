@@ -102,7 +102,11 @@ export function HeroStat({ stat }: IProps) {
   const inView = useInView(wrapperRef, { once: true, amount: 0.6 });
 
   useEffect(() => {
-    const match = stat.value.match(/(\D*)(\d{1,3}(?:,\d{3})*(?:\.\d+)?)(\D*)/);
+    // Only count up when there's a single number, like "200+" or "1,000".
+    // Values like "24/7", "59 to 98" and "2025" are shown as they are.
+    const match = stat.value.match(
+      /^(\D*)(\d{1,3}(?:,\d{3})*(?:\.\d+)?)(\D*)$/,
+    );
     if (match) {
       setPrefix(match[1]);
       setNumberValue(parseFloat(match[2].replace(/,/g, "")));
@@ -110,6 +114,8 @@ export function HeroStat({ stat }: IProps) {
 
       const decimalMatch = match[2].match(/\.(\d+)/);
       setDecimalPlaces(decimalMatch ? decimalMatch[1].length : 0);
+    } else {
+      setNumberValue(null);
     }
   }, [stat.value]);
 
