@@ -29,7 +29,7 @@ export default function Index({ siteData, pageData }: IIndex) {
   );
   return (
     <Layout
-      pageTitle={page.title}
+      pageTitle="WordPress & Web Development in Dublin"
       siteData={siteData}
       isHomePage={true}
     >
