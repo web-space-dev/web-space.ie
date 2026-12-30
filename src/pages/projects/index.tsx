@@ -36,6 +36,7 @@ const StyledContainer = styled(motion.div)`
   overflow: hidden;
   height: 440px;
   cursor: pointer;
+  background-color: ${colors.accentDark}; // Shown if a project has no image
 
   @media (min-width: ${breakpoints.md}px) {
     height: 480px;
@@ -260,18 +261,20 @@ export default function Index({ siteData, pageData }: IIndex) {
                       <StyledContainer>
                         <Link href={`/projects/${project.slug}`}>
                           <StyledImageWrapper>
-                            <Image
-                              src={project.featuredImage.node.sourceUrl}
-                              blurDataURL={
-                                project.featuredImage.node?.placeholderDataURI
-                              }
-                              placeholder="blur"
-                              width={1440}
-                              height={480}
-                              priority={index === 0}
-                              style={{ objectFit: "cover" }}
-                              alt={`Cover Image for ${project.title}`}
-                            />
+                            {project.featuredImage?.node && (
+                              <Image
+                                src={project.featuredImage.node.sourceUrl}
+                                blurDataURL={
+                                  project.featuredImage.node?.placeholderDataURI
+                                }
+                                placeholder="blur"
+                                width={1440}
+                                height={480}
+                                priority={index === 0}
+                                style={{ objectFit: "cover" }}
+                                alt={`Cover Image for ${project.title}`}
+                              />
+                            )}
                           </StyledImageWrapper>
                           <StyledProjectInfo>
                             <StyledProjectDetails>
@@ -289,17 +292,19 @@ export default function Index({ siteData, pageData }: IIndex) {
                       <Link href={`/projects/${project.slug}`}>
                         <StyledContainer>
                           <StyledImageWrapper>
-                            <Image
-                              src={project.featuredImage.node.sourceUrl}
-                              blurDataURL={
-                                project.featuredImage.node?.placeholderDataURI
-                              }
-                              placeholder="blur"
-                              priority={index === 0}
-                              alt={`Cover Image for ${project.title}`}
-                              fill
-                              style={{ objectFit: "cover" }}
-                            />
+                            {project.featuredImage?.node && (
+                              <Image
+                                src={project.featuredImage.node.sourceUrl}
+                                blurDataURL={
+                                  project.featuredImage.node?.placeholderDataURI
+                                }
+                                placeholder="blur"
+                                priority={index === 0}
+                                alt={`Cover Image for ${project.title}`}
+                                fill
+                                style={{ objectFit: "cover" }}
+                              />
+                            )}
                           </StyledImageWrapper>
                         </StyledContainer>
                         <StyledProjectInfo>

@@ -61,14 +61,16 @@ function ShowcaseItemMobile({ project }: ShowcaseItemProps) {
   return (
     <StyledShowcaseWrapper>
       <StyledShowcaseImage>
-        <Image
-          src={project.featuredImage?.node.sourceUrl}
-          alt={`Cover Image for ${project.title}`}
-          blurDataURL={project.featuredImage?.node?.placeholderDataURI}
-          placeholder="blur"
-          width={343}
-          height={440}
-        />
+        {project.featuredImage?.node && (
+          <Image
+            src={project.featuredImage?.node.sourceUrl}
+            alt={`Cover Image for ${project.title}`}
+            blurDataURL={project.featuredImage?.node?.placeholderDataURI}
+            placeholder="blur"
+            width={343}
+            height={440}
+          />
+        )}
       </StyledShowcaseImage>
       <StyledShowcaseDetails>
         <div>

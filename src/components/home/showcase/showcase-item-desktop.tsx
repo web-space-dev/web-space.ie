@@ -215,13 +215,15 @@ function ShowcaseItemDesktop({
         )}
         <StyledShowcaseImage>
           <Link href={`/projects/${project.slug}`}>
-            <CustomImage
-              alt={project.featuredImage.node.altText}
-              width={isLast ? 724 : 1143}
-              height={800}
-              src={project.featuredImage.node.sourceUrl}
-              blurDataURL={project.featuredImage.node?.placeholderDataURI}
-            />
+            {project.featuredImage?.node && (
+              <CustomImage
+                alt={project.featuredImage.node.altText}
+                width={isLast ? 724 : 1143}
+                height={800}
+                src={project.featuredImage.node.sourceUrl}
+                blurDataURL={project.featuredImage.node?.placeholderDataURI}
+              />
+            )}
             <StyledShowcaseContent last={isLast.toString()}>
               <StyledShowcaseTitle>{project.title}</StyledShowcaseTitle>
               <StyledShowcaseCategory>

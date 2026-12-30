@@ -245,26 +245,30 @@ export function Hero({ project }: Props) {
             variants={fadeInVariants}
             style={{ width: "100%", height: "585px", position: "relative" }} // Ensure the motion div covers the image
           >
-            <Image
-              fill
-              src={project.featuredImage?.node.sourceUrl}
-              alt={`${project.title} Feature Image`}
-              priority
-              placeholder="blur"
-              blurDataURL={project.featuredImage.node?.placeholderDataURI}
-            />
+            {project.featuredImage?.node && (
+              <Image
+                fill
+                src={project.featuredImage.node.sourceUrl}
+                alt={`${project.title} Feature Image`}
+                priority
+                placeholder="blur"
+                blurDataURL={project.featuredImage.node.placeholderDataURI}
+              />
+            )}
           </motion.div>
         </DesktopOnly>
 
         <MobileAndTabletOnly>
-          <Image
-            src={project.featuredImage?.node.sourceUrl}
-            alt={`${project.title} Feature Image`}
-            placeholder="blur"
-            blurDataURL={project.featuredImage.node?.placeholderDataURI}
-            width={374}
-            height={649}
-          />
+          {project.featuredImage?.node && (
+            <Image
+              src={project.featuredImage.node.sourceUrl}
+              alt={`${project.title} Feature Image`}
+              placeholder="blur"
+              blurDataURL={project.featuredImage.node.placeholderDataURI}
+              width={374}
+              height={649}
+            />
+          )}
         </MobileAndTabletOnly>
       </StyledDivImage>
       <StyledTitleRow variants={variants} initial="closed" animate="open">

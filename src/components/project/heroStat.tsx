@@ -104,7 +104,7 @@ export function HeroStat({ stat }: IProps) {
   useEffect(() => {
     // Only count up when there's a single number, like "200+" or "1,000".
     // Values like "24/7", "59 to 98" and "2025" are shown as they are.
-    const match = stat.value.match(
+    const match = stat.value?.match(
       /^(\D*)(\d{1,3}(?:,\d{3})*(?:\.\d+)?)(\D*)$/,
     );
     if (match) {
