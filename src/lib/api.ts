@@ -4,6 +4,7 @@ import { IPageData } from "../interfaces/page";
 import { IProjectData, IProjectsData } from "../interfaces/project";
 import { ISiteData } from "../interfaces/site";
 import { GET_HOME_DATA_QUERY } from "./queries/home";
+import { GET_LLMS_DATA_QUERY } from "./queries/llms";
 import { GET_PAGE_DATA_QUERY } from "./queries/page";
 import { GET_PROJECT_DATA_QUERY } from "./queries/project";
 import { GET_PROJECTS_DATA_QUERY } from "./queries/projects";
@@ -118,6 +119,11 @@ export async function getAllServicesWithSlug() {
   }
   `);
   return data?.services;
+}
+
+// Everything llms.txt lists
+export async function getLlmsData() {
+  return fetchAPI(GET_LLMS_DATA_QUERY);
 }
 
 export async function getSiteData(): Promise<ISiteData> {

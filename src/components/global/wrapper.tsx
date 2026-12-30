@@ -5,6 +5,7 @@ import { getSiteData } from "../../lib/api";
 import Head from "next/head";
 import { useRouter } from "next/router";
 import { DEFAULT_DESCRIPTION } from "../../lib/seo";
+import { structuredData } from "../../lib/structuredData";
 
 interface IWrapper {
   pageTitle?: string;
@@ -31,99 +32,6 @@ export default function Wrapper({
     : "Web Space";
 
   const renderDescription = pageDescription || DEFAULT_DESCRIPTION;
-
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: "Web Space",
-    url: "https://web-space.ie",
-    description: DEFAULT_DESCRIPTION,
-    foundingDate: "2016-04",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Dublin",
-      addressCountry: "IE",
-    },
-    areaServed: { "@type": "Country", name: "Ireland" },
-    founder: {
-      "@type": "Person",
-      name: "Eoan O'Dea",
-      sameAs: ["https://www.linkedin.com/in/eoanodea/"],
-    },
-    sameAs: ["https://www.trustpilot.com/review/web-space.ie"],
-    serviceType: [
-      "WordPress Engineering",
-      "Custom Booking Systems",
-      "Product & MVP Development",
-      "Technical Training & Research",
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Services",
-      itemListElement: [
-        {
-          "@type": "OfferCatalog",
-          name: "WordPress Engineering",
-          itemListElement: [
-            {
-              "@type": "Service",
-              name: "WordPress Rescue & Rebuild",
-            },
-            {
-              "@type": "Service",
-              name: "Performance & Accessibility Optimisation",
-            },
-            {
-              "@type": "Service",
-              name: "Managed Maintenance & Security",
-            },
-          ],
-        },
-        {
-          "@type": "OfferCatalog",
-          name: "Custom Booking Systems",
-          itemListElement: [
-            {
-              "@type": "Service",
-              name: "Custom Cake Booking Systems",
-            },
-            {
-              "@type": "Service",
-              name: "Class & Event Booking Platforms",
-            },
-          ],
-        },
-        {
-          "@type": "OfferCatalog",
-          name: "Product & MVP Development",
-          itemListElement: [
-            {
-              "@type": "Service",
-              name: "Concept to MVP Build",
-            },
-            {
-              "@type": "Service",
-              name: "Product Iteration & Scaling",
-            },
-          ],
-        },
-        {
-          "@type": "OfferCatalog",
-          name: "Technical Training & Research",
-          itemListElement: [
-            {
-              "@type": "Service",
-              name: "Software Engineering Workshops",
-            },
-            {
-              "@type": "Service",
-              name: "Green Software & Sustainability Talks",
-            },
-          ],
-        },
-      ],
-    },
-  };
 
   return (
     <Head>

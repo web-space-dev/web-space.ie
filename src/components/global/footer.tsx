@@ -153,6 +153,17 @@ const StyledLinkWrapper = styled.div`
     margin-right: 1.5rem;
   }
 
+  // Wraps the links when they don't fit on one line
+  @media all and (max-width: 1250px) {
+    height: auto;
+    flex-wrap: wrap;
+    margin-left: 20px;
+
+    & > * {
+      white-space: nowrap;
+    }
+  }
+
   @media all and (max-width: ${breakpoints.md}px) {
     justify-content: center;
   }
@@ -355,7 +366,7 @@ export default function Footer({ setFooterInView }: IProps) {
                       href="https://www.linkedin.com/in/eoanodea/"
                       target="_blank"
                     >
-                      <StyledImage src={eoanPicture} alt="Eoan" />
+                      <StyledImage src={eoanPicture} alt="Eoan O'Dea on LinkedIn" />
                     </Link>
                   }{" "}
                   or chat
@@ -390,6 +401,15 @@ export default function Footer({ setFooterInView }: IProps) {
         </Link>
         <Link href="/hosting-maintenance-sla">Terms of Service</Link>
         <Link href="/privacy-policy">Privacy & Legal Information</Link>
+        <Link
+          href="https://www.trustpilot.com/review/web-space.ie"
+          target="_blank"
+        >
+          Trustpilot
+        </Link>
+        <Link href="https://www.linkedin.com/in/eoanodea/" target="_blank">
+          LinkedIn
+        </Link>
 
         <Link
           href="#"
