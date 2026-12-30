@@ -1,5 +1,5 @@
 export const DEFAULT_DESCRIPTION =
-  "WEB Space is an Irish technical team specialising in WordPress rescue and hosting, custom booking systems and MVP development.";
+  "WEB Space is a Dublin-based technical team building and looking after WordPress sites, booking systems and digital products.";
 
 const MAX_LENGTH = 155;
 
