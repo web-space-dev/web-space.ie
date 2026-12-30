@@ -19,6 +19,21 @@ export const SectionTitle = styled.h2`
 `;
 const StyledParagraph = styled.div`
   margin-top: 40px;
+
+  li {
+    font-size: ${getRemSize(dimensions.textSizes.normal.desktop)};
+    margin-bottom: 0.5rem;
+
+    @media all and (max-width: ${breakpoints.md}px) {
+      font-size: ${getRemSize(dimensions.textSizes.normal.mobile)};
+    }
+
+    // Some CMS lists wrap each item in a paragraph
+    p {
+      margin-bottom: 0;
+    }
+  }
+
   @media all and (max-width: ${breakpoints.md}px) {
     margin-top: 15px;
     font-size: ${getRemSize(dimensions.textSizes.normal.mobile)};

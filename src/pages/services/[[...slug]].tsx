@@ -14,7 +14,7 @@ import { IServiceData } from "../../interfaces/service";
 import { useRouter } from "next/router";
 import { ServiceCategoryList } from "../../components/service/serviceCategoryList";
 import { ServiceCategoryDetail } from "../../components/service/serviceCategoryDetail";
-import ServicesBody from "../../components/service/content";
+import { ServiceDetail } from "../../components/service/serviceDetail";
 
 interface ICategoryProps {
   siteData: ISiteData;
@@ -40,7 +40,7 @@ export default function Services({ siteData, pageData }: ICategoryProps) {
         pageDescription={serviceData.service.servicesFields?.description}
         siteData={siteData}
       >
-        <ServicesBody content={serviceData.service.servicesFields.content} />
+        <ServiceDetail service={serviceData.service} />
       </Layout>
     );
   }

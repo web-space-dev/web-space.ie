@@ -2,11 +2,12 @@ import {
   getAllPagesWithSlug,
   getAllProjectsWithSlug,
   getAllServiceCategoriesWithSlug,
+  getAllServicesWithSlug,
 } from "../lib/api";
 
 const BASE_URL = "https://web-space.ie";
 
-function generateSiteMap(pages, projects, serviceCategories) {
+function generateSiteMap(pages, projects, serviceCategories, services) {
   return `<?xml version="1.0" encoding="UTF-8"?>
    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
       <url>
@@ -57,6 +58,19 @@ function generateSiteMap(pages, projects, serviceCategories) {
      `;
        })
        .join("")}
+     ${services.edges
+       .flatMap(({ node }) =>
+         (node.serviceCategories?.edges ?? []).map(
+           ({ node: category }) => `
+       <url>
+           <loc>${`${BASE_URL}/services/${category.slug}/${node.slug}`}</loc>
+           <changefreq>weekly</changefreq>
+           <priority>0.8</priority>
+       </url>
+     `,
+         ),
+       )
+       .join("")}
    </urlset>
  `;
 }
@@ -71,8 +85,14 @@ export async function getServerSideProps({ res }) {
     const pages = await getAllPagesWithSlug();
     const projects = await getAllProjectsWithSlug();
     const serviceCategories = await getAllServiceCategoriesWithSlug();
-    // We generate the XML sitemap with the pages, projects and service categories data
-    const sitemap = generateSiteMap(pages, projects, serviceCategories);
+    const services = await getAllServicesWithSlug();
+    // We generate the XML sitemap from all of the above
+    const sitemap = generateSiteMap(
+      pages,
+      projects,
+      serviceCategories,
+      services,
+    );
 
     res.setHeader("Content-Type", "text/xml");
     // we send the XML to the browser

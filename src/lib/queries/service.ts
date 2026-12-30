@@ -84,6 +84,28 @@ query PostBySlug($slug: String!) {
             }
           }
         }
+        ... on ServicesFieldsContentImageListLayout {
+          __typename
+          imageListTitle
+          imageList {
+            image {
+              node {
+                altText
+                sourceUrl
+                placeholderDataURI
+              }
+            }
+            text
+            subText
+            link
+            isLogo
+          }
+        }
+        ... on ServicesFieldsContentCtaLayout {
+          __typename
+          ctaText
+          text: introText
+        }
         ... on ServicesFieldsContentParagraphFieldLayout {
           __typename
           paragraphItem {

@@ -1,3 +1,5 @@
+import type { ImageList } from "./serviceCategory";
+
 export interface IServicesData {
   services: Services;
 }
@@ -57,6 +59,10 @@ export interface Content {
   content?: string;
   dynamicTextAndImage?: DynamicTextAndImage[];
   paragraphItem?: ParagraphItem[];
+  imageListTitle?: string;
+  imageList?: ImageList[];
+  ctaText?: string;
+  text?: string;
 }
 
 export interface DynamicTextAndImage {

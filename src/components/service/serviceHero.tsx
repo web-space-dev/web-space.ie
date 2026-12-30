@@ -1,4 +1,4 @@
-import { ServiceCategory } from "../../interfaces/serviceCategory";
+import { FeaturedImageNode } from "../../interfaces/serviceCategory";
 import { colors, dimensions, breakpoints } from "../../styles/variables";
 import styled from "@emotion/styled";
 import { getRemSize } from "../../styles/globalCss";
@@ -54,7 +54,11 @@ const StyledHeading1 = styled(motion.h1)`
     font-size: ${getRemSize(dimensions.headingSizes.medium.desktop)};
   }
   @media (max-width: ${breakpoints.md}px) {
-    font-size: ${getRemSize(dimensions.headingSizes.display2.mobile)};
+    // Shrinks on narrow phones so long words like "Development" still fit
+    font-size: min(
+      ${getRemSize(dimensions.headingSizes.display2.mobile)},
+      16.5vw
+    );
     font-weight: 500;
     letter-spacing: 2px;
     line-height: 1;
@@ -68,7 +72,7 @@ const StyledTitleRow = styled(motion(Row))`
   padding-top: 313px;
 
   @media (max-width: ${breakpoints.md}px) {
-    padding-top: 251px;
+    padding: 251px ${dimensions.gridContainerMobileTabletPadding}px 0;
   }
 
   @media (max-width: ${breakpoints.sm}px) {
@@ -77,7 +81,8 @@ const StyledTitleRow = styled(motion(Row))`
 `;
 
 interface Props {
-  category: ServiceCategory;
+  title: string;
+  image?: FeaturedImageNode;
 }
 
 const variants = {
@@ -105,7 +110,7 @@ const fadeInVariants = {
   },
 };
 
-export function ServiceHero({ category }: Props) {
+export function ServiceHero({ title, image }: Props) {
   return (
     <StyledHeroContainer>
       <StyledDivImage>
@@ -115,23 +120,22 @@ export function ServiceHero({ category }: Props) {
           variants={fadeInVariants}
           style={{ width: "100%", height: "100%", position: "relative" }}
         >
-          <Image
-            fill
-            src={category.serviceCategoryFields?.featuredImage?.node.sourceUrl}
-            alt={`${category.name} Feature Image`}
-            priority
-            placeholder="blur"
-            blurDataURL={
-              category.serviceCategoryFields?.featuredImage?.node
-                ?.placeholderDataURI
-            }
-            style={{ objectFit: "cover" }}
-          />
+          {image && (
+            <Image
+              fill
+              src={image.sourceUrl}
+              alt={`${title} Feature Image`}
+              priority
+              placeholder="blur"
+              blurDataURL={image.placeholderDataURI}
+              style={{ objectFit: "cover" }}
+            />
+          )}
         </motion.div>
       </StyledDivImage>
       <StyledTitleRow variants={variants} initial="closed" animate="open">
         <Col start={2} span={10}>
-          <StyledHeading1>{category.name}</StyledHeading1>
+          <StyledHeading1>{title}</StyledHeading1>
         </Col>
       </StyledTitleRow>
     </StyledHeroContainer>

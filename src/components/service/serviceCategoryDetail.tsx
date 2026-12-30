@@ -22,7 +22,10 @@ export function ServiceCategoryDetail({
 
   return (
     <>
-      <ServiceHero category={categoryData} />
+      <ServiceHero
+        title={categoryData.name}
+        image={categoryData.serviceCategoryFields?.featuredImage?.node}
+      />
       <GridContainer>
         <ServiceCategoryContent
           content={categoryData.serviceCategoryFields?.contentBody || []}

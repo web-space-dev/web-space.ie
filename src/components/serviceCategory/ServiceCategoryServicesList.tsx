@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import styled from "@emotion/styled";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { breakpoints, colors, dimensions } from "../../styles/variables";
 import { getRemSize } from "../../styles/globalCss";
 import { Row } from "../global/grid/Row";
@@ -43,12 +44,11 @@ const StyledServicesHeader = styled(motion.h2)`
   }
 `;
 
-const StyledContainer = styled(motion.div)`
+const StyledCardLink = styled(Link)`
   display: flex;
   flex-direction: column;
   border-radius: 1rem;
   position: relative;
-  cursor: pointer;
   margin-bottom: 32px;
 `;
 
@@ -147,14 +147,12 @@ interface ServiceCategoryServicesListProps {
   services?: Services;
   categorySlug: string;
   title?: string;
-  onClick?: (ctaText?: string) => void;
 }
 
 export function ServiceCategoryServicesList({
   services,
   categorySlug,
   title,
-  onClick,
 }: ServiceCategoryServicesListProps) {
   const servicesGridRef = useRef<HTMLDivElement>(null);
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
@@ -193,8 +191,8 @@ export function ServiceCategoryServicesList({
             return (
               <Col span={6} spanMobile={12} key={service.slug}>
                 <AnimateInView>
-                  <StyledContainer
-                    onClick={() => onClick?.(service.title)}
+                  <StyledCardLink
+                    href={`/services/${categorySlug}/${service.slug}`}
                     onMouseEnter={() => setHoveredSlug(service.slug)}
                     onMouseLeave={() => setHoveredSlug(null)}
                   >
@@ -246,7 +244,7 @@ export function ServiceCategoryServicesList({
                         )}
                       </AnimatePresence>
                     </StyledProjectInfo>
-                  </StyledContainer>
+                  </StyledCardLink>
                 </AnimateInView>
               </Col>
             );

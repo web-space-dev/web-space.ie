@@ -9,12 +9,15 @@ import LargeTextArea from "../project/sections/largeTextArea";
 import DynamicTextAndImages from "../project/sections/the-challenge";
 import { SubHero } from "../page/subHero";
 import { PageSection } from "../page/pageSection";
+import { ServiceCategoryImageList } from "../serviceCategory/ServiceCategoryImageList";
+import { ServiceCategoryCta } from "../serviceCategory/ServiceCategoryCta";
 
 interface IProps {
   content: Content[];
+  onCtaClick?: (ctaText?: string) => void;
 }
 
-export default function ServicesBody({ content }: IProps) {
+export default function ServicesBody({ content, onCtaClick }: IProps) {
   const renderContent = (item: Content) => {
     switch (item.__typename) {
       case "ServicesFieldsContentSubHeroLargeTextLayout":
@@ -48,6 +51,23 @@ export default function ServicesBody({ content }: IProps) {
 
       case "ServicesFieldsContentParagraphFieldLayout":
         return <ContentParagraph content={item.paragraphItem} />;
+
+      case "ServicesFieldsContentImageListLayout":
+        return item.imageList?.length > 0 ? (
+          <ServiceCategoryImageList
+            imageList={item.imageList}
+            title={item.imageListTitle}
+          />
+        ) : null;
+
+      case "ServicesFieldsContentCtaLayout":
+        return (
+          <ServiceCategoryCta
+            text={item.text}
+            ctaText={item.ctaText}
+            onClick={() => onCtaClick?.(item.ctaText)}
+          />
+        );
     }
   };
 
