@@ -1,3 +1,4 @@
+import type { Approach } from "./home";
 import type { ImageList } from "./serviceCategory";
 
 export interface IServicesData {
@@ -61,6 +62,7 @@ export interface Content {
   paragraphItem?: ParagraphItem[];
   imageListTitle?: string;
   imageList?: ImageList[];
+  approach?: Approach[];
   ctaText?: string;
   text?: string;
 }

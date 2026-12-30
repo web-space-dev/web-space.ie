@@ -14,7 +14,13 @@ import AnimateInView from "../global/animation/animateInView";
 
 interface ApproachProps {
   items: IApproach[];
+  title?: string;
+  // The "Let's have a chat" card, for pages without their own CTA
+  showChatCard?: boolean;
 }
+
+// Card width plus its margins
+const CARD_STEP = 1034;
 
 const StyledSpacer = styled.div<{ height: number }>`
   height: ${({ height }) => height}px;
@@ -232,7 +238,11 @@ interface StyledCardProps {
   marginLeft?: string;
 }
 
-function Approach({ items }: ApproachProps) {
+function Approach({
+  items,
+  title = "Our Approach",
+  showChatCard = true,
+}: ApproachProps) {
   const ghostRef = useRef(null);
   const horizontalRef = useRef(null);
   const wrapperRef = useRef(null);
@@ -241,7 +251,10 @@ function Approach({ items }: ApproachProps) {
   const borderRightRef = useRef(null);
   const cardsRef = useRef([]);
 
-  const horizontalWidth = 5200;
+  // How far to scroll depends on how many cards there are
+  const cardCount = items.length + (showChatCard ? 1 : 0);
+  const horizontalWidth = cardCount * CARD_STEP + 30;
+  const maxShift = (cardCount - 1) * CARD_STEP + (showChatCard ? 64 : 0);
   const isDesktop = useIsDesktop();
 
   const scrollProgress = useScrollProgress(ghostRef);
@@ -272,17 +285,17 @@ function Approach({ items }: ApproachProps) {
 
   useEffect(() => {
     const unsubscribe = transform.onChange((value) => {
-      cappedTransform.set(Math.max(value, -4200));
+      cappedTransform.set(Math.max(value, -maxShift));
     });
 
     return unsubscribe;
-  }, [transform, cappedTransform]);
+  }, [transform, cappedTransform, maxShift]);
 
   return (
     <div style={{ position: "relative" }}>
       <StyledWrapper ref={wrapperRef}>
         <StyledHeadingWrapper>
-          <StyledHeading2>Our Approach</StyledHeading2>
+          <StyledHeading2>{title}</StyledHeading2>
         </StyledHeadingWrapper>
         {isDesktop ? (
           <>
@@ -294,7 +307,11 @@ function Approach({ items }: ApproachProps) {
               ref={horizontalRef}
               style={{ x: cappedTransform }}
             >
-              <Cards items={items} cardsRef={cardsRef} />
+              <Cards
+                items={items}
+                cardsRef={cardsRef}
+                showChatCard={showChatCard}
+              />
             </StyledMotionWrapper>
             <StyledApproachBorderRight
               ref={borderRightRef}
@@ -303,7 +320,11 @@ function Approach({ items }: ApproachProps) {
           </>
         ) : (
           <StyledMotionWrapper ref={horizontalRef}>
-            <Cards items={items} cardsRef={cardsRef} />
+            <Cards
+              items={items}
+              cardsRef={cardsRef}
+              showChatCard={showChatCard}
+            />
           </StyledMotionWrapper>
         )}
       </StyledWrapper>
@@ -314,7 +335,15 @@ function Approach({ items }: ApproachProps) {
 
 export default Approach;
 
-const Cards = ({ items, cardsRef }: { items: IApproach[]; cardsRef: any }) => {
+const Cards = ({
+  items,
+  cardsRef,
+  showChatCard,
+}: {
+  items: IApproach[];
+  cardsRef: any;
+  showChatCard: boolean;
+}) => {
   const isDesktop = useIsDesktop();
 
   const scrollToBottom = () => {
@@ -358,7 +387,7 @@ const Cards = ({ items, cardsRef }: { items: IApproach[]; cardsRef: any }) => {
           </AnimateInView>
         );
       })}
-      {isDesktop ? (
+      {!showChatCard ? null : isDesktop ? (
         <AnimateInView initial={isDesktop ? "open" : "closed"}>
           <StyledCardPill
             ref={(el) => {

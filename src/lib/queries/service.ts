@@ -101,6 +101,14 @@ query PostBySlug($slug: String!) {
             isLogo
           }
         }
+        ... on ServicesFieldsContentApproachLayout {
+          __typename
+          title
+          approach {
+            title
+            paragraph
+          }
+        }
         ... on ServicesFieldsContentCtaLayout {
           __typename
           ctaText

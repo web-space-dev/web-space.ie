@@ -7,6 +7,7 @@ import Gallery1 from "../project/sections/gallery-1";
 import Gallery2 from "../project/sections/gallery-2";
 import LargeTextArea from "../project/sections/largeTextArea";
 import DynamicTextAndImages from "../project/sections/the-challenge";
+import Approach from "../home/approach";
 import { SubHero } from "../page/subHero";
 import { PageSection } from "../page/pageSection";
 import { ServiceCategoryImageList } from "../serviceCategory/ServiceCategoryImageList";
@@ -57,6 +58,15 @@ export default function ServicesBody({ content, onCtaClick }: IProps) {
           <ServiceCategoryImageList
             imageList={item.imageList}
             title={item.imageListTitle}
+          />
+        ) : null;
+
+      case "ServicesFieldsContentApproachLayout":
+        return item.approach?.length > 0 ? (
+          <Approach
+            items={item.approach}
+            title={item.title || undefined}
+            showChatCard={false}
           />
         ) : null;
 
