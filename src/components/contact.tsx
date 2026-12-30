@@ -8,6 +8,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
+// Phones, and any screen too short for the full-size form
+const compact = `@media (max-width: ${breakpoints.sm}px), (max-height: 940px)`;
+
 const StyledWrapper = styled(motion.div)`
   position: fixed;
   top: 0;
@@ -34,33 +37,25 @@ const WrapperContent = styled(motion.div)`
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  transform: scale(0.93);
-  margin-top: 35px;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  padding: 64px 28px 24px;
 
-  @media all and (max-width: ${breakpoints.md}px) {
-    margin-top: 0px;
-  }
-
-  @media (max-width: 500px) {
-    /* transform: scale(0.96); */
-    /* margin-top: 28px; */
-  }
-
-  @media (max-width: 375px) {
-    /* transform: scale(0.95); */
-    /* margin-top: 28px; */
+  ${compact} {
+    padding: 60px 14px 14px;
   }
 `;
 
 const StyledBoxContentWrapper = styled.div`
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  width: 100%;
+  height: max-content;
 `;
 
 const StyledBox = styled(motion.div)`
   background: rgba(255, 255, 255, 1);
-  margin-top: 24px;
   padding: 40px;
   border-radius: 20px;
   max-width: 600px;
@@ -69,7 +64,10 @@ const StyledBox = styled(motion.div)`
   margin-right: auto;
   display: flex;
   justify-content: center;
-  overflow: hidden;
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 
   @media all and (max-width: ${breakpoints.md}px) {
     max-width: 100%;
@@ -77,16 +75,9 @@ const StyledBox = styled(motion.div)`
   }
   @media all and (max-width: ${breakpoints.sm}px) {
     max-width: 100%;
-    padding: 25px;
-    height: auto;
-    max-height: 74vh;
-    margin-top: 50px;
-    overflow-y: scroll;
   }
-  @media (max-width: 375px) {
-    margin-top: 8px;
-    max-height: 80vh;
-    margin-top: 30px;
+  ${compact} {
+    padding: 20px;
   }
 `;
 
@@ -106,8 +97,12 @@ const StyledHeading = styled.p`
   @media all and (max-width: ${breakpoints.sm}px) {
     font-size: 26px;
     line-height: 35px;
-    letter-spacing: 2px;
-    margin: 40px 0px 20px 0px;
+  }
+  ${compact} {
+    font-size: 21px;
+    line-height: 27px;
+    letter-spacing: 1px;
+    margin: 0px 0px 16px 0px;
   }
 `;
 
@@ -126,7 +121,6 @@ const StyledInput = styled.input`
   margin: 0px;
   width: 100%;
   height: 63px;
-  width: 515px;
   border-radius: 12px;
   padding: 20px;
   background-color: ${colors.white};
@@ -140,6 +134,9 @@ const StyledInput = styled.input`
     height: 53px;
   }
   @media all and (max-width: ${breakpoints.sm}px) {
+    height: 50px;
+  }
+  ${compact} {
     height: 50px;
   }
 `;
@@ -223,8 +220,11 @@ const StyledButton = styled.button`
     margin-bottom: 20px;
   }
 
-  @media (max-width: ${breakpoints.sm}px) {
-    margin-bottom: 20px;
+  ${compact} {
+    height: 56px;
+    padding: 10px;
+    margin-top: 4px;
+    margin-bottom: 0px;
   }
 `;
 
@@ -232,7 +232,9 @@ const StyledContactWrapper = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 602px;
+  width: 100%;
+  max-width: 600px;
+  flex-shrink: 0;
   background-color: rgba(57, 151, 156, 0.2);
   padding: 10px;
   border-radius: 20px;
@@ -242,18 +244,10 @@ const StyledContactWrapper = styled.div`
   margin-right: auto;
 
   @media all and (max-width: ${breakpoints.md}px) {
-    width: 100%;
-    margin-top: 15px;
+    max-width: 100%;
   }
-  @media (max-width: 600px) {
-    margin-top: 15px;
-  }
-
-  @media (max-width: 500px) {
-    margin-top: 8px;
-  }
-
-  @media (max-width: 375px) {
+  ${compact} {
+    height: 60px;
     margin-top: 8px;
   }
 `;
@@ -285,6 +279,10 @@ const StyledHelperText = styled.p<{ error?: string }>`
   font-size: 16px;
   color: ${(props) => (props.error === "true" ? "red" : colors.black)};
   margin: 0 0 0 5px;
+
+  &:empty {
+    display: none;
+  }
 `;
 
 // const StyledPopup = styled.div`
@@ -408,7 +406,8 @@ export function Contact({
   }, [isOpen]);
 
   useEffect(() => {
-    if (isOpen) {
+    // On touch screens, leave it to the user to open the keyboard
+    if (isOpen && !window.matchMedia("(pointer: coarse)").matches) {
       setTimeout(() => {
         nameInputRef.current?.focus();
       }, 0);
@@ -456,8 +455,9 @@ export function Contact({
     }
 
     // Number validation
-    const numberRegex = /^[0-9]+$/;
-    if (!numberRegex.test(number)) {
+    // Allows formats like +353 87 123 4567 and (01) 234-5678
+    const numberRegex = /^\+?[0-9\s().-]+$/;
+    if (!numberRegex.test(number.trim()) || !/[0-9]/.test(number)) {
       setNumberError("Invalid number");
       isValid = false;
     } else {
@@ -516,6 +516,7 @@ export function Contact({
       // Handle error
       console.error("Error submitting form:", error);
       setSubmitStatus("error");
+      setLoading(false);
     }
   };
   if (!isOpen) {

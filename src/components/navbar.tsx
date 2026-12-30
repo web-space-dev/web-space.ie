@@ -92,6 +92,11 @@ const StyledLink = styled.a<NavbarProps>`
     color: ${(props) => (props.dark ? colors.white : colors.black)};
   }
 
+  // Keeps the whole menu on screen on smaller laptops and tablets
+  @media (max-width: 1100px) {
+    padding: 0px 6px 2px 6px;
+  }
+
   @media (max-width: 700px) {
     display: none;
   }
@@ -197,6 +202,7 @@ export default function Navbar({ dark, sticky = true }: IProps) {
   };
 
   const links = [
+    { name: "Home", path: "" },
     { name: "About", path: "about" },
     { name: "Services", path: "services" },
     { name: "Projects", path: "projects" },
