@@ -2,7 +2,7 @@ import styled from "@emotion/styled";
 import Pill from "../global/pill";
 import { Row } from "../global/grid/Row";
 import { Col } from "../global/grid/Col";
-import { breakpoints, dimensions } from "../../styles/variables";
+import { breakpoints, colors, dimensions } from "../../styles/variables";
 import { getRemSize } from "../../styles/globalCss";
 
 interface IProps {
@@ -19,6 +19,18 @@ export const SectionTitle = styled.h2`
 `;
 const StyledParagraph = styled.div`
   margin-top: 40px;
+
+  a {
+    color: ${colors.accent};
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+
+    &:hover,
+    &:focus {
+      color: ${colors.white};
+    }
+  }
 
   li {
     font-size: ${getRemSize(dimensions.textSizes.normal.desktop)};
